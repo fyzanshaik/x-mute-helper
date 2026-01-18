@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X Mute Helper - Options</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 24px;
+      background: #0f0f0f;
+      color: #e7e9ea;
+      line-height: 1.5;
+    }
+    
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    
+    .subtitle {
+      color: #71767b;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+    
+    .card {
+      background: #16181c;
+      border: 1px solid #2f3336;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    input[type="file"] {
+      font-size: 14px;
+      color: #e7e9ea;
+    }
+    
+    input[type="file"]::file-selector-button {
+      background: #1d9bf0;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      margin-right: 12px;
+    }
+    
+    input[type="file"]::file-selector-button:hover {
+      background: #1a8cd8;
+    }
+    
+    button {
+      padding: 10px 20px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s;
+    }
+    
+    .btn-primary {
+      background: #1d9bf0;
+      color: #fff;
+    }
+    
+    .btn-primary:hover {
+      background: #1a8cd8;
+    }
+    
+    .btn-primary:disabled {
+      background: #1d9bf0;
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: #1d9bf0;
+      border: 1px solid #536471;
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(29, 155, 240, 0.1);
+    }
+    
+    .btn-danger {
+      background: transparent;
+      color: #f4212e;
+      border: 1px solid #67070f;
+    }
+    
+    .btn-danger:hover {
+      background: rgba(244, 33, 46, 0.1);
+    }
+    
+    .status {
+      font-size: 14px;
+      color: #71767b;
+      margin-top: 12px;
+    }
+    
+    .status.success {
+      color: #00ba7c;
+    }
+    
+    .status.error {
+      color: #f4212e;
+    }
+    
+    .stats {
+      display: flex;
+      gap: 24px;
+      margin: 16px 0;
+    }
+    
+    .stat {
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+    }
+    
+    .stat-label {
+      font-size: 13px;
+      color: #71767b;
+    }
+    
+    .stat-value.pending {
+      color: #1d9bf0;
+    }
+    
+    .stat-value.synced {
+      color: #00ba7c;
+    }
+    
+    .keyword-lists {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    
+    .keyword-section {
+      background: #1e2024;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    
+    .keyword-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #71767b;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .keyword-section-title.pending {
+      color: #1d9bf0;
+    }
+    
+    .keyword-section-title.synced {
+      color: #00ba7c;
+    }
+    
+    .keyword-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    
+    .keyword-list li {
+      padding: 6px 10px;
+      font-size: 14px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    
+    .keyword-list.pending li {
+      background: rgba(29, 155, 240, 0.1);
+      color: #1d9bf0;
+    }
+    
+    .keyword-list.synced li {
+      background: rgba(0, 186, 124, 0.1);
+      color: #00ba7c;
+    }
+    
+    .empty-state {
+      color: #71767b;
+      font-size: 13px;
+      font-style: italic;
+    }
+    
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #1d9bf0;
+    }
+    
+    .checkbox-row label {
+      font-size: 14px;
+      color: #e7e9ea;
+      cursor: pointer;
+    }
+    
+    .sync-status {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .sync-status.running {
+      color: #1d9bf0;
+    }
+    
+    .sync-status.idle {
+      color: #71767b;
+    }
+    
+    .sync-status.error {
+      color: #f4212e;
+    }
+    
+    .sync-status.complete {
+      color: #00ba7c;
+    }
+    
+    .sync-details {
+      font-size: 13px;
+      color: #71767b;
+    }
+    
+    .progress-bar {
+      height: 4px;
+      background: #2f3336;
+      border-radius: 2px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+    
+    .progress-bar-fill {
+      height: 100%;
+      background: #1d9bf0;
+      border-radius: 2px;
+      transition: width 0.3s;
+    }
+    
+    .divider {
+      height: 1px;
+      background: #2f3336;
+      margin: 16px 0;
+    }
+    
+    @media (max-width: 500px) {
+      .keyword-lists {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>X Mute Helper</h1>
+  <p class="subtitle">Sync your keyword list to X's muted words settings</p>
+
+  <!-- Import Section -->
+  <div class="card">
+    <div class="card-title">Import Keywords</div>
+    <div class="row">
+      <input type="file" id="csvFile" accept=".csv,.txt" />
+      <button id="importCsv" class="btn-primary">Import</button>
+    </div>
+    <div class="checkbox-row">
+      <input type="checkbox" id="resetOnImport" />
+      <label for="resetOnImport">Clear synced cache on import (re-sync all keywords)</label>
+    </div>
+    <div id="csvStatus" class="status"></div>
+  </div>
+
+  <!-- Keywords Overview -->
+  <div class="card">
+    <div class="card-title">Keywords</div>
+    <div class="stats">
+      <div class="stat">
+        <div id="totalCount" class="stat-value">0</div>
+        <div class="stat-label">Total</div>
+      </div>
+      <div class="stat">
+        <div id="pendingCount" class="stat-value pending">0</div>
+        <div class="stat-label">Pending</div>
+      </div>
+      <div class="stat">
+        <div id="syncedCount" class="stat-value synced">0</div>
+        <div class="stat-label">Synced</div>
+      </div>
+    </div>
+    
+    <div class="keyword-lists">
+      <div class="keyword-section">
+        <div class="keyword-section-title pending">Pending</div>
+        <ul id="pendingList" class="keyword-list pending"></ul>
+      </div>
+      <div class="keyword-section">
+        <div class="keyword-section-title synced">Synced</div>
+        <ul id="syncedList" class="keyword-list synced"></ul>
+      </div>
+    </div>
+    
+    <div class="divider"></div>
+    
+    <div class="row">
+      <button id="resetSynced" class="btn-danger">Reset Synced Cache</button>
+    </div>
+  </div>
+
+  <!-- Sync Section -->
+  <div class="card">
+    <div class="card-title">Sync to X</div>
+    <div id="syncStatusText" class="sync-status idle">Ready to sync</div>
+    <div class="progress-bar">
+      <div id="progressBar" class="progress-bar-fill" style="width: 0%"></div>
+    </div>
+    <div id="syncDetails" class="sync-details"></div>
+    <div class="row" style="margin-top: 16px;">
+      <button id="startSync" class="btn-primary">Start Sync</button>
+      <button id="stopSync" class="btn-secondary">Stop</button>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

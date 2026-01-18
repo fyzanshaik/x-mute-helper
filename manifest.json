@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "X Mute Helper",
+  "version": "0.2.0",
+  "description": "Sync local CSV keywords to X muted words settings.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["https://x.com/*", "https://twitter.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/settings/*", "https://twitter.com/settings/*"],
+      "js": ["content/xMuteSync.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_title": "X Mute Helper",
+    "default_popup": "popup.html"
+  }
+}
